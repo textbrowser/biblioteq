@@ -3067,21 +3067,16 @@ void biblioteq_misc_functions::setRole(const QSqlDatabase &db,
 
 void biblioteq_misc_functions::sortCombinationBox(QComboBox *comboBox)
 {
-  if(!comboBox)
+  if(!comboBox || !comboBox->model())
     return;
 
-  QStringList list;
+  auto const state = comboBox->signalsBlocked();
   auto const text(comboBox->currentText());
 
-  for(int i = 0; i < comboBox->count(); i++)
-    list << comboBox->itemText(i);
-
-  std::sort(list.begin(), list.end());
   comboBox->blockSignals(true);
-  comboBox->clear();
-  comboBox->addItems(list);
+  comboBox->model()->sort(0, Qt::AscendingOrder);
   comboBox->setCurrentIndex(comboBox->findText(text));
-  comboBox->blockSignals(false);
+  comboBox->blockSignals(state);
 }
 
 void biblioteq_misc_functions::updateColumn(QTableWidget *table,
