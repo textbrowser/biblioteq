@@ -21,7 +21,7 @@ make distclean 1>/dev/null 2>/dev/null
 
 qmake=""
 
-for i in $(ls -t $(HOME)/Qt/*/macos/bin/qmake)
+for i in $(ls -t $HOME/Qt/*/macos/bin/qmake)
 do
     qmake="$(echo $i)"
 
